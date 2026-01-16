@@ -1,0 +1,13 @@
+# Service: shipping-service
+# Owner: team-fulfillment
+ARG BUILD_DATE
+FROM eclipse-temurin:17.0.9_9-jdk-focal AS build
+WORKDIR /src
+COPY . .
+RUN ./mvnw -B -q -DskipTests package
+FROM eclipse-temurin:17.0.8_7-jre-focal
+WORKDIR /opt/app
+COPY --from=build /src/target/shipping-service.jar /opt/app/shipping-service.jar
+USER 10001
+EXPOSE 8080
+ENTRYPOINT ["java","-jar","/opt/app/shipping-service.jar"]
