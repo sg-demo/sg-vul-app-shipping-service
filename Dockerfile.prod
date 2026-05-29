@@ -1,7 +1,7 @@
 # Service: shipping-service
 # Owner: team-fulfillment
 ARG BUILD_DATE
-FROM eclipse-temurin:17.0.9_9-jdk-focal AS build
+FROM eclipse-temurin:17.0.11_9-jdk-jammy AS build
 WORKDIR /src
 COPY . .
 RUN ./mvnw -B -q -DskipTests package
